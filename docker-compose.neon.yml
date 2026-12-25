@@ -1,0 +1,11 @@
+# Usa la base de datos de Neon (.env.vercel) en vez del PostgreSQL de Docker.
+# Los comandos están en el README.
+services:
+  backend:
+    env_file: !override
+      - .env.vercel
+    environment: !override
+      # En local no hay HTTPS y los datos están montados en /data.
+      COOKIE_SECURE: "false"
+      DATA_DIR: /data
+    depends_on: !reset []

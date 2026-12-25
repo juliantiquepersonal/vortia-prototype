@@ -1,0 +1,20 @@
+# Modo desarrollo. Docker Compose une este archivo a docker-compose.yml
+# automáticamente al ejecutar "docker compose up".
+services:
+  backend:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend/app:/srv/app:ro
+
+  frontend:
+    build:
+      target: dev
+    environment:
+      API_URL: http://backend:8000
+      # En Windows, Docker no avisa de los cambios en archivos: Vite debe revisarlos.
+      USE_POLLING: "true"
+    volumes:
+      - ./frontend/src:/web/src:ro
+      - ./frontend/public:/web/public:ro
+    ports: !override
+      - "127.0.0.1:5173:5173"

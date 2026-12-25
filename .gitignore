@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.vercel/
+backend/data/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+data/order_trace.json
+data/*.tmp
